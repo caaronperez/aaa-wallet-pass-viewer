@@ -228,9 +228,12 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
       </section>
 
       <section class="step locked" id="s3">
-        <h2><span class="n">3</span>Logo and white veil (iPhone only)</h2>
-        <p>Pick the AAA logo that reads best at the top of the iPhone card. If the text at the bottom is hard to read, turn on the white veil. It lightens only the part below the orange glass line, behind the text; nothing above the line changes. The Android pass keeps its round colored logo and doesn’t get a veil.</p>
+        <h2><span class="n">3</span>Logo, header whitening and white veil (iPhone only)</h2>
+        <p>Pick the AAA logo that reads best at the top of the iPhone card. If the header text at the top is hard to read on a dark photo, turn on header whitening: it fades the top of the photo to white behind “MEMBERSHIP CARD” and the plan, the opposite of Wallet’s header darkening. If the text at the bottom is hard to read, turn on the white veil. It lightens only the part below the orange glass line, behind the text; nothing above the line changes. The Android pass keeps its round colored logo and gets neither.</p>
         <div class="row" style="margin:0 0 14px"><span class="lbl">Logo</span><div class="seg" role="group" aria-label="Logo on the iPhone card"><button type="button" data-logo="color" class="on" aria-pressed="true">Colored</button><button type="button" data-logo="white" aria-pressed="false">White</button></div></div>
+        <label class="switch"><input type="checkbox" id="head" role="switch">Whiten the header at the top</label>
+        <div class="row veil-amt" id="headRow" hidden><label class="lbl" for="headAmt">How much white</label><input type="range" id="headAmt" min="5" max="100" value="70" step="1"><span class="val" id="headVal">70%</span></div>
+        <div class="row veil-amt" id="headDepthRow" hidden><label class="lbl" for="headDepth">How far down</label><input type="range" id="headDepth" min="10" max="60" value="30" step="1"><span class="val" id="headDepthVal">30%</span></div>
         <label class="switch"><input type="checkbox" id="veil" role="switch">Add a white veil at the bottom</label>
         <div class="row veil-amt" id="veilRow" hidden><label class="lbl" for="veilAmt">How much white</label><input type="range" id="veilAmt" min="5" max="95" value="50" step="1"><span class="val" id="veilVal">50%</span></div>
       </section>
@@ -316,7 +319,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
     ios: {el: card, canvas: $('preview'), cx: 0.5, cy: 0.5, zoom: 1, veil: true},
     android: {el: gp, canvas: $('previewA'), cx: 0.5, cy: 0.5, zoom: 1, veil: false}
   };
-  var state = {img: null, name: '', active: 'ios', androidChecked: false, modsApproved: {membership: false, insurance: false}, logo: 'color', veil: false, veilAmt: 0.5};
+  var state = {img: null, name: '', active: 'ios', androidChecked: false, modsApproved: {membership: false, insurance: false}, logo: 'color', veil: false, veilAmt: 0.5, head: false, headAmt: 0.7, headDepth: 0.3};
   var zipLoading = false;
 
   function drawModule(m, c){
@@ -401,6 +404,13 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
     var l = layout(v, W, H);
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     c.drawImage(state.img, l.x, l.y, l.dw, l.dh);
+    if(v.veil && state.head){
+      var hd = H * state.headDepth, g = c.createLinearGradient(0, 0, 0, hd);
+      g.addColorStop(0, 'rgba(255,255,255,' + state.headAmt + ')');
+      g.addColorStop(0.45, 'rgba(255,255,255,' + (state.headAmt * 0.6) + ')');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = g; c.fillRect(0, 0, W, hd);
+    }
     if(v.veil && state.veil){
       var top = Math.floor(H * GLASS_TOP);
       c.fillStyle = 'rgba(255,255,255,' + state.veilAmt + ')'; c.fillRect(0, top, W, H - top);
@@ -519,6 +529,9 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
     };
   });
   function logoPath(f){ return (state.logo === 'white' && /^primaryLogo/.test(f) ? 'white/' : '') + f; }
+  $('head').onchange = function(){ state.head = this.checked; $('headRow').hidden = $('headDepthRow').hidden = !this.checked; if(this.checked) setActive('ios'); render(); };
+  $('headAmt').oninput = function(){ state.headAmt = this.value / 100; $('headVal').textContent = this.value + '%'; render(); };
+  $('headDepth').oninput = function(){ state.headDepth = this.value / 100; $('headDepthVal').textContent = this.value + '%'; render(); };
   $('veilAmt').oninput = function(){ state.veilAmt = this.value / 100; $('veilVal').textContent = this.value + '%'; render(); };
 
   function rgba(v, w, h){
@@ -684,7 +697,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
     var b = $('dlZip');
     b.classList.toggle('loading', on); b.setAttribute('aria-busy', String(on));
     if(on){ b.disabled = true; b.innerHTML = '<span class="spinner" aria-hidden="true"></span>Making the zip…'; $('zipStatus').textContent = 'Making the iPhone and Android files and the zip. This takes a few seconds.'; }
-    document.querySelectorAll('input[name=type],input[name=club],#file,#uploadBtn,#emptyBtn,#emptyBtnA,#veil,#veilAmt,#zoom,#resetBtn,[data-view],[data-logo],.mod button,.mod input').forEach(function(el){ el.disabled = on; });
+    document.querySelectorAll('input[name=type],input[name=club],#file,#uploadBtn,#emptyBtn,#emptyBtnA,#head,#headAmt,#headDepth,#veil,#veilAmt,#zoom,#resetBtn,[data-view],[data-logo],.mod button,.mod input').forEach(function(el){ el.disabled = on; });
     card.classList.toggle('busy', on); gp.classList.toggle('busy', on);
   }
 
