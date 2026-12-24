@@ -78,13 +78,6 @@
         "value" : "Present this card at the time of service. Roadside Assistance is provided by independent service providers. All Club services are subject to change without notice. By acceptance of this card, member agrees to be bound by Club's Bylaws."
       },
       {
-        "_id" : "C753539A-7AD7-4C4A-B625-6686D5C1F0CE",
-        "attributedValue" : "<a href='https:\/\/www.ace.aaa.com\/membership\/aaa-membership-benefits-wallet.html'>Explore all membership benefits<\/a>\n<a href='https:\/\/www.ace.aaa.com\/discounts.html'>Show this card at participating businesses<\/a>",
-        "key" : "memberBenefits",
-        "label" : "Member benefits & discounts",
-        "value" : "Explore all membership benefits\nShow this card at participating businesses"
-      },
-      {
         "_id" : "A9165F0D-9954-4F34-9273-331776A719F2",
         "attributedValue" : "<a href='https:\/\/apps.apple.com\/app\/id1094393125'>The fastest way to request Roadside Assistance<\/a>",
         "key" : "autoClubApp",
@@ -174,13 +167,6 @@
         "key" : "manageMembership",
         "label" : "Manage membership",
         "value" : "Renew · Add a family member · Upgrade\nPay membership bill"
-      },
-      {
-        "_id" : "C753539A-7AD7-4C4A-B625-6686D5C1F0CE",
-        "attributedValue" : "<a href='https:\/\/www.ace.aaa.com\/membership\/aaa-membership-benefits-wallet.html'>Explore all membership benefits<\/a>\n<a href='https:\/\/www.ace.aaa.com\/discounts.html'>Show this card at participating businesses<\/a>",
-        "key" : "memberBenefits",
-        "label" : "Member benefits & discounts",
-        "value" : "Explore all membership benefits\nShow this card at participating businesses"
       },
       {
         "_id" : "BE2501B8-01F7-4178-8567-4E80F216DAFB",
