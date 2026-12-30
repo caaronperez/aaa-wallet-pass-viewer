@@ -88,14 +88,14 @@
     }
   },
   "genericObject": {
-    "id": "3388000000000000000.membership.000000XXXXXXXXX0",
+    "id": "3388000000000000000.membership.[membershipNumber]",
     "classId": "3388000000000000000.membership_2026",
     "state": "ACTIVE",
     "genericType": "GENERIC_TYPE_UNSPECIFIED",
     "cardTitle": {
       "defaultValue": {
         "language": "en-US",
-        "value": "AAA Membership Card"
+        "value": "Membership Card"
       }
     },
     "subheader": {
@@ -107,95 +107,95 @@
     "header": {
       "defaultValue": {
         "language": "en-US",
-        "value": "FULANITO PEREZ"
+        "value": "[memberName]"
       }
     },
     "logo": {
       "sourceUri": {
-        "uri": "https://caaronperez.github.io/aaa-wallet-pass-viewer/google/img/logo.png"
+        "uri": "https://www.example.com/wallet/google/img/logo.png"
       },
       "contentDescription": {
         "defaultValue": {
           "language": "en-US",
-          "value": "AAA logo"
+          "value": "[logo]"
         }
       }
     },
     "heroImage": {
       "sourceUri": {
-        "uri": "https://caaronperez.github.io/aaa-wallet-pass-viewer/google/img/hero-membership.jpg"
+        "uri": "https://www.example.com/wallet/google/img/hero-membership.jpg"
       },
       "contentDescription": {
         "defaultValue": {
           "language": "en-US",
-          "value": "AAA Membership Card"
+          "value": "Membership Card"
         }
       }
     },
     "hexBackgroundColor": "#F2E4E4",
     "barcode": {
       "type": "PDF_417",
-      "value": "000000XXXXXXXXX0",
-      "alternateText": "000 000 XXXXXXXXX 0"
+      "value": "[membershipNumber]",
+      "alternateText": "[membershipNumber]"
     },
     "textModulesData": [
       {
         "id": "plan",
         "header": "Plan",
-        "body": "Premier"
+        "body": "[plan]"
       },
       {
         "id": "validThru",
         "header": "Valid thru",
-        "body": "03/2027"
+        "body": "MM/YYYY"
       },
       {
         "id": "memberSince",
         "header": "Member since",
-        "body": "1994"
+        "body": "YYYY"
       },
       {
         "id": "membershipNumber",
         "header": "Membership number",
-        "body": "000 000 XXXXXXXXX 0"
+        "body": "[membershipNumber]"
       },
       {
         "id": "roadsidePhones",
         "header": "Roadside Assistance · 24/7",
-        "body": "1-800-400-4222 · Outside CA 1-800-222-4357"
+        "body": "1-800-000-0000 · Out of state 1-800-000-0000"
       },
       {
         "id": "rentalCodes",
         "header": "Car rental discount codes",
-        "body": "Dollar CD: 3000004 · Hertz CDP: 004 · Thrifty CD: 3300004"
+        "body": "[rentalPartner]: 0000"
       },
       {
         "id": "branch",
-        "header": "Your AAA branch",
-        "body": "Costa Mesa Branch · 3080 Bristol St · Costa Mesa, CA 92626 · Phone: (714) 885-1100"
+        "header": "Your branch",
+        "body": "[branchName] · [branchAddress] · Phone: 000-000-0000"
       }
     ],
     "linksModuleData": {
       "uris": [
         {
           "id": "callRoadside",
-          "description": "Call Roadside 24/7 · 1-800-400-4222",
-          "uri": "tel:1-800-400-4222"
+          "description": "Call Roadside 24/7 · 1-800-000-0000",
+          "uri": "tel:1-800-000-0000"
         },
         {
           "id": "manage",
           "description": "Renew, add a family member or upgrade",
-          "uri": "https://app.ace.aaa.com/membership/quick-self-service"
+          "uri": "https://www.example.com/membership"
         },
         {
           "id": "pay",
           "description": "Pay membership bill",
-          "uri": "https://app.ace.aaa.com/membership/make-a-payment/"
+          "uri": "https://www.example.com/payment"
         },
         {
           "id": "branches",
           "description": "Find a branch",
-          "uri": "https://www.ace.aaa.com/locations.html"
+          "uri": "https://www.example.com/locations"
         }
       ]
     },
@@ -213,10 +213,10 @@
             "value": "Get help in the app: tow, battery, tire, lockout"
           }
         },
-        "uri": "https://www.ace.aaa.com/membership.html#roadsideAssistance",
+        "uri": "https://www.example.com/roadside",
         "image": {
           "sourceUri": {
-            "uri": "https://caaronperez.github.io/aaa-wallet-pass-viewer/google/img/vam-roadside.jpg"
+            "uri": "https://www.example.com/wallet/google/img/vam-roadside.jpg"
           },
           "contentDescription": {
             "defaultValue": {
@@ -240,10 +240,10 @@
             "value": "Save with your membership card"
           }
         },
-        "uri": "https://www.ace.aaa.com/membership.html#membershipBenefits",
+        "uri": "https://www.example.com/membership/benefits",
         "image": {
           "sourceUri": {
-            "uri": "https://caaronperez.github.io/aaa-wallet-pass-viewer/google/img/vam-benefits.jpg"
+            "uri": "https://www.example.com/wallet/google/img/vam-benefits.jpg"
           },
           "contentDescription": {
             "defaultValue": {
@@ -258,7 +258,7 @@
         "header": {
           "defaultValue": {
             "language": "en-US",
-            "value": "Find your AAA branch"
+            "value": "Find your branch"
           }
         },
         "body": {
@@ -267,15 +267,15 @@
             "value": "Directions, hours and services"
           }
         },
-        "uri": "https://www.ace.aaa.com/locations.html",
+        "uri": "https://www.example.com/locations",
         "image": {
           "sourceUri": {
-            "uri": "https://caaronperez.github.io/aaa-wallet-pass-viewer/google/img/vam-branch.jpg"
+            "uri": "https://www.example.com/wallet/google/img/vam-branch.jpg"
           },
           "contentDescription": {
             "defaultValue": {
               "language": "en-US",
-              "value": "Find your AAA branch"
+              "value": "Find your branch"
             }
           }
         },
@@ -285,7 +285,7 @@
         "header": {
           "defaultValue": {
             "language": "en-US",
-            "value": "Travel with AAA"
+            "value": "Travel"
           }
         },
         "body": {
@@ -294,15 +294,15 @@
             "value": "Hotels, rental cars and trip planning"
           }
         },
-        "uri": "https://www.ace.aaa.com/travel.html#travelDeals",
+        "uri": "https://www.example.com/travel",
         "image": {
           "sourceUri": {
-            "uri": "https://caaronperez.github.io/aaa-wallet-pass-viewer/google/img/vam-travel.jpg"
+            "uri": "https://www.example.com/wallet/google/img/vam-travel.jpg"
           },
           "contentDescription": {
             "defaultValue": {
               "language": "en-US",
-              "value": "Travel with AAA"
+              "value": "Travel"
             }
           }
         },
@@ -321,10 +321,10 @@
             "value": "Manage your membership online"
           }
         },
-        "uri": "https://app.ace.aaa.com/membership/quick-self-service",
+        "uri": "https://www.example.com/membership",
         "image": {
           "sourceUri": {
-            "uri": "https://caaronperez.github.io/aaa-wallet-pass-viewer/google/img/vam-renew.jpg"
+            "uri": "https://www.example.com/wallet/google/img/vam-renew.jpg"
           },
           "contentDescription": {
             "defaultValue": {
@@ -340,7 +340,7 @@
       "webAppLinkInfo": {
         "appTarget": {
           "targetUri": {
-            "uri": "https://www.ace.aaa.com/membership.html#membershipBenefits",
+            "uri": "https://www.example.com/membership/benefits",
             "description": "Open the app"
           }
         }

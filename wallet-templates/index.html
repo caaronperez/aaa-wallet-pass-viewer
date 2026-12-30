@@ -395,7 +395,7 @@
           ]);
           showForm(
             'Wallet Templates',
-            'Enter the 6-digit code from the Passwords app. Access lasts 30 minutes. (Ask Cristian for it hehe)',
+            'Enter the 6-digit code from the Passwords app. Access lasts 30 minutes.',
             [el('label', { for: 'code', text: '6-digit code' }), input],
             'Unlock',
             function (submit, error) {
@@ -504,7 +504,7 @@
               el('option', { value: 'insurance', text: 'Insurance (by state)' }),
               payload.membership ? el('option', { value: 'membership', text: 'Membership (by club)' }) : null,
               payload.membershipBranch
-                ? el('option', { value: 'membershipBranch', text: 'Membership (MOB-24999 branch)' })
+                ? el('option', { value: 'membershipBranch', text: 'Membership (feature branch)' })
                 : null,
               payload.expired ? el('option', { value: 'expired', text: 'Expired passes' }) : null
             ]
@@ -552,7 +552,7 @@
                 text:
                   'Exported ' +
                   new Date(payload.generatedAt).toLocaleString() +
-                  '. "Add to Apple Wallet" installs the signed pass (open this page in Safari on your iPhone). California (insurance) and club 004 (membership) also let you pick the artwork and whether the header darkening is suppressed.'
+                  '. "Add to Apple Wallet" installs the signed pass (open this page in Safari on your iPhone). California (insurance) and the sample club (membership) also let you pick the artwork and whether the header darkening is suppressed.'
               }),
               rowsNode
             ])
@@ -589,8 +589,8 @@
               rowsNode.appendChild(
                 el('div', { class: 'row' }, [
                   el('div', { class: 'top' }, [
-                    el('span', { class: 'state', text: 'UAT deployed code' }),
-                    el('span', { class: 'small', text: 'membership · club 004' })
+                    el('span', { class: 'state', text: 'Test environment code' }),
+                    el('span', { class: 'small', text: 'membership · club [clubCode]' })
                   ]),
                   el('div', { class: 'small', text: test.note }),
                   el('div', { class: 'actions' }, [button])

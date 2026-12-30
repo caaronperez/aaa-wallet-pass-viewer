@@ -171,8 +171,8 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
         <canvas id="preview" width="716" height="896"></canvas>
         <div class="over">
           <img class="c-logo" id="cLogo" src="artwork-tool/primaryLogo@3x.png" alt="">
-          <div class="c-head"><i id="hLabel">MEMBERSHIP CARD</i><span id="hValue">Premier</span></div>
-          <div class="c-bc" id="bcBox"><img src="artwork-tool/pdf417.png" alt=""><small id="bcText">000 000 000000000 0</small></div>
+          <div class="c-head"><i id="hLabel">MEMBERSHIP CARD</i><span id="hValue">[plan]</span></div>
+          <div class="c-bc" id="bcBox"><img src="artwork-tool/pdf417.png" alt=""><small id="bcText">[membershipNumber]</small></div>
           <div class="c-foot"><div class="c-txt prim" id="prim"></div><div class="c-txt ft" id="foot"></div></div>
           <div class="c-line" aria-hidden="true"></div>
         </div>
@@ -188,7 +188,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
             <div class="gp-t" id="gT">Membership Card</div>
             <div class="gp-s" id="gS">Member</div>
             <div class="gp-h" id="gH"></div>
-            <div class="gp-bcw" id="gBc"><div class="gp-bc"><img src="artwork-tool/pdf417.png" alt=""></div><div class="gp-alt" id="gAlt">000 000 000000000 0</div></div>
+            <div class="gp-bcw" id="gBc"><div class="gp-bc"><img src="artwork-tool/pdf417.png" alt=""></div><div class="gp-alt" id="gAlt">[membershipNumber]</div></div>
             <div class="gp-rw" id="gRow"></div>
           </div>
           <div class="gp-hero" id="gpHero"><canvas id="previewA" width="1032" height="812"></canvas><button type="button" class="gp-empty" id="emptyBtnA"><span aria-hidden="true" style="font-size:7cqw;line-height:1">＋</span>Upload artwork<small>Any size · PNG or JPG</small></button></div>
@@ -204,7 +204,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
         <h2><span class="n">1</span>Pick the card and club, then upload</h2>
         <fieldset class="type"><legend>Which card is this for?</legend><div class="choices">
           <label><input type="radio" name="type" value="membership"><span>Membership<small>Membership card</small></span></label>
-          <label><input type="radio" name="type" value="insurance"><span>POI<small>Proof of insurance card</small></span></label>
+          <label><input type="radio" name="type" value="insurance"><span>Insurance<small>Proof of insurance card</small></span></label>
         </div></fieldset>
         <fieldset class="club" style="margin-top:14px"><legend>Club code</legend><div class="choices" id="clubs"></div></fieldset>
         <fieldset style="margin-top:16px"><legend>Your artwork</legend>
@@ -229,7 +229,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
 
       <section class="step locked" id="s3">
         <h2><span class="n">3</span>Logo, header whitening and white veil (iPhone only)</h2>
-        <p>Pick the AAA logo that reads best at the top of the iPhone card. If the header text at the top is hard to read on a dark photo, turn on header whitening: it fades the top of the photo to white behind “MEMBERSHIP CARD” and the plan, the opposite of Wallet’s header darkening. If the text at the bottom is hard to read, turn on the white veil. It lightens only the part below the orange glass line, behind the text; nothing above the line changes. The Android pass keeps its round colored logo and gets neither.</p>
+        <p>Pick the logo that reads best at the top of the iPhone card. If the header text at the top is hard to read on a dark photo, turn on header whitening: it fades the top of the photo to white behind “MEMBERSHIP CARD” and the plan, the opposite of Wallet’s header darkening. If the text at the bottom is hard to read, turn on the white veil. It lightens only the part below the orange glass line, behind the text; nothing above the line changes. The Android pass keeps its round colored logo and gets neither.</p>
         <div class="row" style="margin:0 0 14px"><span class="lbl">Logo</span><div class="seg" role="group" aria-label="Logo on the iPhone card"><button type="button" data-logo="color" class="on" aria-pressed="true">Colored</button><button type="button" data-logo="white" aria-pressed="false">White</button></div></div>
         <label class="switch"><input type="checkbox" id="head" role="switch">Whiten the header at the top</label>
         <div class="row veil-amt" id="headRow" hidden><label class="lbl" for="headAmt">How much white</label><input type="range" id="headAmt" min="5" max="100" value="70" step="1"><span class="val" id="headVal">70%</span></div>
@@ -249,14 +249,14 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
       </section>
 
       <section class="step locked" id="s5">
-        <h2><span class="n">5</span>Download the AEM folder</h2>
-        <p>You get one .zip with the folder ready to upload to AEM, for <b id="zipFor">the card and club you picked</b>: the iPhone files in <b>ios/</b> (<b>artwork@2x.png</b> 716 × 896 and <b>artwork@3x.png</b> 1074 × 1344) and the Android files in <b>android/</b> (<b>Hero.png</b> 1032 × 812 and <b>Logo.png</b>), exactly as the previews show them. Each image is made as small as possible while still looking the same, so it uploads and loads fast.</p>
+        <h2><span class="n">5</span>Download the folder</h2>
+        <p>You get one .zip with the folder ready to upload, for <b id="zipFor">the card and club you picked</b>: the iPhone files in <b>ios/</b> (<b>artwork@2x.png</b> 716 × 896 and <b>artwork@3x.png</b> 1074 × 1344) and the Android files in <b>android/</b> (<b>Hero.png</b> 1032 × 812 and <b>Logo.png</b>), exactly as the previews show them. Each image is made as small as possible while still looking the same, so it uploads and loads fast.</p>
         <div class="note" id="dlReq" hidden>Before downloading:
           <div id="dlReqAndroid">• Open the <b>Android pass</b> and adjust its photo (step 2). <button type="button" class="btn secondary goAndroid">Adjust the Android pass</button></div>
           <div id="dlReqMods">• Approve the <b>module images</b> (step 4). <button type="button" class="btn secondary" id="goMods">Go to the module images</button></div>
         </div>
         <pre class="tree" id="tree" aria-label="Folder that will be in the zip"></pre>
-        <div class="row"><button type="button" class="btn green" id="dlZip" disabled>Download .zip for AEM</button></div>
+        <div class="row"><button type="button" class="btn green" id="dlZip" disabled>Download .zip</button></div>
         <div class="status" id="zipStatus" aria-live="polite"></div>
         <ul class="sizes" id="sizes"></ul>
       </section>
@@ -271,33 +271,33 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
   var SIZES = {2: [716, 896], 3: [1074, 1344]}, HERO = [1032, 812];
   var GLASS_TOP = 0.761;
   var MAX_IMAGE = 2 * 1024 * 1024, MAX_CLUB = 3.5 * 1024 * 1024, ZMIN = 1, ZMAX = 3;
-  var CLUBS = ['001','004','018','036','065','215','240','252','258','260','601'];
+  var CLUBS = ['[clubCode]'];
   var IOS_BUNDLED = ['primaryLogo@2x.png','primaryLogo@3x.png','logo.png','icon@2x.png','icon@3x.png'];
   var IOS_FILES = ['artwork@2x.png','artwork@3x.png'].concat(IOS_BUNDLED), ANDROID_FILES = ['Hero.png','Logo.png'];
-  var AEM_FOLDERS = {membership: 'membership', insurance: 'poi'};
+  var CARD_FOLDERS = {membership: 'membership', insurance: 'insurance'};
   var CARD_TEXT = {
-    membership: {label: 'MEMBERSHIP CARD', value: 'Premier', barcode: '000 000 000000000 0', hasBarcode: true,
-      fields: [['Member Name','FULANITO PEREZ'],['Valid Through','03/2027'],['Loyal Member','32 Years']],
+    membership: {label: 'MEMBERSHIP CARD', value: '[plan]', barcode: '[membershipNumber]', hasBarcode: true,
+      fields: [['Member Name','[memberName]'],['Valid Through','MM/YYYY'],['Loyal Member','00 Years']],
       footer: '24/7 Roadside: tap Membership Benefits',
-      g: {title: 'Membership Card', sub: 'Member', header: 'Fulanito Perez', alt: '000 000 000000000 0', row: [['Plan','Premier'],['Valid thru','03/27'],['Loyal Member','32 Years']],
+      g: {title: 'Membership Card', sub: 'Member', header: '[memberName]', alt: '[membershipNumber]', row: [['Plan','[plan]'],['Valid thru','MM/YY'],['Loyal Member','00 Years']],
         modules: true,
         actions: [['app','Open the app'],['phone','Call Roadside 24/7 · 1-800-000-0000'],['globe','Renew, add a family member or upgrade'],['globe','Pay membership bill'],['pin','Find a branch']],
-        details: [['Membership number','000 000 000000000 0'],['Roadside Assistance · 24/7','1-800-000-0000 · Outside CA 1-800-000-0000'],['Car rental discount codes','Hertz CDP 0000 · Dollar XX0000 · Thrifty 0000000000'],['Your branch','Sample Branch · 000 Main St, City, CA 00000 · 000-000-0000']]}},
+        details: [['Membership number','[membershipNumber]'],['Roadside Assistance · 24/7','1-800-000-0000 · Out of state 1-800-000-0000'],['Car rental discount codes','[rentalPartner]: 0000'],['Your branch','[branchName] · [branchAddress] · 000-000-0000']]}},
     insurance: {label: 'CA EVIDENCE OF LIABILITY', value: 'Auto Insurance Card', barcode: '', hasBarcode: false,
-      fields: [['Name Insured','FULANITO PEREZ'],['Policy Number','0000000000'],['Effective','09/14/26 – 09/14/27']],
-      footer: 'Company: Sample Mutual Insurance',
-      g: {title: 'Auto Insurance Card', sub: 'CA Evidence of Liability', header: '0000000000', alt: '', row: [['Name insured','Fulanito Perez'],['Effective','9/14/26 – 9/14/27']],
+      fields: [['Name Insured','[namedInsured]'],['Policy Number','[policyNumber]'],['Effective','MM/DD/YY – MM/DD/YY']],
+      footer: '[insuranceCompany] · NAIC # 00000',
+      g: {title: 'Auto Insurance Card', sub: 'CA Evidence of Liability', header: '[policyNumber]', alt: '', row: [['Name insured','[namedInsured]'],['Effective','MM/DD/YY – MM/DD/YY']],
         modules: true,
         actions: [['app','Open the app'],['phone','Call Roadside 24/7 · 1-800-000-0000'],['globe','File or track a claim'],['globe','Pay or manage your policy'],['phone','Policy questions · 1-800-000-0000']],
-        details: [['Insurance company','Example Interinsurance Exchange of the Company NAIC# 000000'],['Vehicle','2026 SAMPLE SUV · VIN XXXXXXXXXXXXXXXXX'],['Insured drivers','Fulanito Perez'],['Disclaimer','This policy complies with Sections 16056 or 16500.5 of the California Vehicle Code. Evidence of financial responsibility shall at all times be carried in the vehicle.']]}}
+        details: [['Insurance company','[insuranceCompany] NAIC# 00000'],['Vehicle','[vehicle] · VIN [vin]'],['Insured drivers','[insuredDrivers]'],['Disclaimer','This policy complies with Sections 16056 or 16500.5 of the California Vehicle Code. Evidence of financial responsibility shall at all times be carried in the vehicle.']]}}
   };
   var MOD_SIZE = 660, JPEG_QUALITY = 0.8;
   var MODULE_SETS = {
     membership: [
       {file: 'module-roadside.jpeg', def: 'roadside.jpg', title: 'Roadside Assistance', body: 'Get help in the app: tow, battery, tire, lockout'},
       {file: 'module-membership.jpeg', def: 'benefits.jpg', title: 'Member benefits & discounts', body: 'Save with your membership card'},
-      {file: 'module-branch.jpeg', def: 'branch.jpg', title: 'Find your AAA branch', body: 'Directions, hours and services'},
-      {file: 'module-travel.jpeg', def: 'travel.jpg', title: 'Travel with AAA', body: 'Hotels, rental cars and trip planning'},
+      {file: 'module-branch.jpeg', def: 'branch.jpg', title: 'Find your branch', body: 'Directions, hours and services'},
+      {file: 'module-travel.jpeg', def: 'travel.jpg', title: 'Travel', body: 'Hotels, rental cars and trip planning'},
       {file: 'module-renew.png', def: 'renew.jpg', title: 'Renew or upgrade', body: 'Manage your membership online'}
     ],
     insurance: [
@@ -307,7 +307,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
     ]
   };
   var MOD_NOTES = {
-    membership: 'Today every club’s pass uses the module images in club 004’s folder.',
+    membership: 'Today every club’s pass uses the same module images.',
     insurance: 'Today’s insurance Google pass doesn’t show modules yet. These files are ready for when it does.'
   };
   var COUNT_WORDS = {3: 'three', 5: 'five'};
@@ -632,7 +632,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
   }
   function renderLow(g){
     var low = $('gLow'); low.innerHTML = '';
-    low.appendChild(el('h4', 'gp-h4', 'Recommendations from AAA'));
+    low.appendChild(el('h4', 'gp-h4', 'Recommendations from [organizationName]'));
     var list = el('div', 'gp-mods');
     ALL_MODULES.forEach(function(m){ m.thumb = null; });
     MODULES.forEach(function(m){
@@ -670,9 +670,9 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
     var type = picked('type'), club = picked('club');
     $('uploadBtn').disabled = zipLoading || !(type && club);
     $('pickHint').hidden = !!(type && club); $('pickHint').style.color = '';
-    $('zipFor').textContent = type && club ? (type === 'membership' ? 'Membership' : 'POI') + ', club ' + club : 'the card and club you picked';
+    $('zipFor').textContent = type && club ? (type === 'membership' ? 'Membership' : 'Insurance') + ', club ' + club : 'the card and club you picked';
     setCardText(type);
-    var lines = [(club || '{club}') + '/', '└── ' + (AEM_FOLDERS[type] || '{card}') + '/', '    ├── ios/'];
+    var lines = [(club || '{club}') + '/', '└── ' + (CARD_FOLDERS[type] || '{card}') + '/', '    ├── ios/'];
     IOS_FILES.forEach(function(f, i){ lines.push('    │   ' + (i === IOS_FILES.length - 1 ? '└── ' : '├── ') + f); });
     lines.push('    └── android/');
     var androidFiles = ANDROID_FILES.concat(MODULES.map(function(m){ return m.file; }));
@@ -688,7 +688,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
     $('modReq').hidden = approved; $('modsOk').hidden = !approved;
     $('dlReqAndroid').hidden = state.androidChecked; $('dlReqMods').hidden = modsOk;
     $('dlReq').hidden = !state.img || (state.androidChecked && modsOk);
-    if(!zipLoading) $('dlZip').textContent = type && club ? 'Download ' + club + '-' + AEM_FOLDERS[type] + '.zip' : 'Download .zip for AEM';
+    if(!zipLoading) $('dlZip').textContent = type && club ? 'Download ' + club + '-' + CARD_FOLDERS[type] + '.zip' : 'Download .zip';
   }
   document.querySelectorAll('input[name=type],input[name=club]').forEach(function(r){ r.onchange = updateZip; });
 
@@ -706,7 +706,7 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
     if(zipLoading || !state.img || !type || !club || !state.androidChecked || !state.modsApproved[modType()]) return;
     if(typeof JSZip === 'undefined' || typeof UPNG === 'undefined'){ $('zipStatus').textContent = 'A download tool didn’t load. Check your connection and reload the page.'; return; }
     setZipLoading(true); $('sizes').innerHTML = '';
-    var folder = AEM_FOLDERS[type], ios = club + '/' + folder + '/ios/', android = club + '/' + folder + '/android/', zip = new JSZip();
+    var folder = CARD_FOLDERS[type], ios = club + '/' + folder + '/ios/', android = club + '/' + folder + '/android/', zip = new JSZip();
     var newMods = MODULE_SETS[type], mods = [];
     Promise.all(newMods.map(moduleBlob)).then(function(b){ mods = b; return Promise.all(IOS_BUNDLED.map(function(f){ return fetchBundled(logoPath(f)); }).concat([fetchBundled('android/Logo.png')])); }).then(function(bundled){
       var iosBundled = bundled.slice(0, IOS_BUNDLED.length), logo = bundled[IOS_BUNDLED.length];
@@ -726,8 +726,8 @@ legend{padding:0;font-size:13px;color:var(--muted);margin-bottom:8px}
         return zip.generateAsync({type: 'blob'});
       });
     }).then(function(z){
-      save(z, club + '-' + AEM_FOLDERS[type] + '.zip');
-      $('zipStatus').textContent = 'Downloaded ' + club + '-' + AEM_FOLDERS[type] + '.zip.';
+      save(z, club + '-' + CARD_FOLDERS[type] + '.zip');
+      $('zipStatus').textContent = 'Downloaded ' + club + '-' + CARD_FOLDERS[type] + '.zip.';
       $('s5').classList.add('done');
     }).catch(function(){ $('zipStatus').textContent = 'Something went wrong making the zip. Reload the page and try again.'; })
       .finally(function(){ setZipLoading(false); updateZip(); });

@@ -371,13 +371,13 @@ html[data-theme="light"] .picker button.on,html[data-theme="light"] .vmode butto
         <div>
           <div class="gg-ctl">
             <button type="button" class="gg-big" id="ggUpBig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5l5 5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Upload your hero image</b><small>PNG or JPG · 1032 × 812 px · stays in your browser</small></span></button>
-            <div class="gg-row"><span>Hero</span><div class="gg-seg" role="group" aria-label="Hero image"><button type="button" data-gh="none" class="on" aria-pressed="true">None</button><button type="button" data-gh="i" aria-pressed="false">Convertible</button><button type="button" data-gh="m" aria-pressed="false">Roadside</button><button type="button" data-gh="up" aria-pressed="false">Upload…</button></div><input type="file" id="ggHeroFile" accept="image/*" hidden></div>
+            <div class="gg-row"><span>Hero</span><div class="gg-seg" role="group" aria-label="Hero image"><button type="button" data-gh="none" class="on" aria-pressed="true">None</button><button type="button" data-gh="i" aria-pressed="false">Convertible</button><button type="button" data-gh="m" aria-pressed="false">Palms</button><button type="button" data-gh="up" aria-pressed="false">Upload…</button></div><input type="file" id="ggHeroFile" accept="image/*" hidden></div>
             <div class="gg-row"><span>Hero style</span><div class="gg-seg" role="group" aria-label="Hero style"><button type="button" data-gglass="off" class="on" aria-pressed="true">Plain</button><button type="button" data-gglass="on" aria-pressed="false">Baked glass edges</button></div></div>
             <div class="gg-row"><span>Logo</span><div class="gg-seg" role="group" aria-label="Logo"><button type="button" data-gl="none" class="on" aria-pressed="true">None</button><button type="button" data-gl="sample" aria-pressed="false">Sample</button><button type="button" data-gl="up" aria-pressed="false">Upload…</button></div><input type="file" id="ggLogoFile" accept="image/*" hidden></div>
             <div class="gg-row"><span>Background</span><input type="color" id="ggBg" value="#f2e4e4" aria-label="hexBackgroundColor"><span id="ggAuto"></span></div>
             <div class="gg-row"><span>Barcode</span><div class="gg-seg" role="group" aria-label="Barcode"><button type="button" data-gbc="on" class="on" aria-pressed="true">With barcode</button><button type="button" data-gbc="off" aria-pressed="false">No barcode</button></div></div>
-            <div class="gg-row"><span>Card title</span><input type="text" id="ggTitle" value="AAA Membership Card" maxlength="80"><span class="cnt" data-max="30"></span></div>
-            <div class="gg-row"><span>Header</span><input type="text" id="ggHeader" value="FULANITO PEREZ" maxlength="80"><span class="cnt" data-max="30"></span></div>
+            <div class="gg-row"><span>Card title</span><input type="text" id="ggTitle" value="Membership Card" maxlength="80"><span class="cnt" data-max="30"></span></div>
+            <div class="gg-row"><span>Header</span><input type="text" id="ggHeader" value="[memberName]" maxlength="80"><span class="cnt" data-max="30"></span></div>
             <button type="button" class="gg-big chk" id="ggCheck"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span><b>Check contrast</b><small>Is the text readable on this background? (ADA AA)</small></span></button>
             <div class="gg-res" id="ggRes" hidden aria-live="polite"></div>
           </div>
@@ -387,8 +387,8 @@ html[data-theme="light"] .picker button.on,html[data-theme="light"] .vmode butto
               <div class="gp-t" id="gpT"></div>
               <div class="gp-s">Member</div>
               <div class="gp-h" id="gpH"></div>
-              <div class="gp-bcw"><div class="gp-bc"><span></span></div><div class="gp-alt">000 000 XXXXXXXXX 0</div></div>
-              <div class="gp-rw"><div><i>Plan</i><b>Premier</b></div><div class="c"><i>Valid thru</i><b>03/2027</b></div><div class="e"><i>Member since</i><b>1994</b></div></div>
+              <div class="gp-bcw"><div class="gp-bc"><span></span></div><div class="gp-alt">[membershipNumber]</div></div>
+              <div class="gp-rw"><div><i>Plan</i><b>[plan]</b></div><div class="c"><i>Valid thru</i><b>MM/YYYY</b></div><div class="e"><i>Member since</i><b>YYYY</b></div></div>
             </div>
             <div class="gp-hero"><img id="ggHero" alt=""><div class="gp-glass" aria-hidden="true"></div><button type="button" class="gp-empty" id="ggEmpty"><span style="font-size:7cqw;line-height:1">＋</span>Upload hero image<small>1032 × 812 px</small></button></div>
             <div class="gp-low"><div class="gp-mod"><span><b>Roadside Assistance</b><small>Get help in the app: tow, battery, tire, lockout</small></span><img src="google/img/vam-roadside.jpg" alt=""></div></div>
@@ -427,7 +427,7 @@ html[data-theme="light"] .picker button.on,html[data-theme="light"] .vmode butto
       <div class="picker cards" id="picker" role="tablist" aria-label="Pass">
         <button role="tab" data-key="insurance" class="on" aria-selected="true" aria-label="Insurance pass"></button>
         <button role="tab" data-key="membership" aria-selected="false" aria-label="Membership pass"></button>
-        <p class="cards-note">How the cards look in the Google Wallet list. Tap one to open it. Both use the fields our wallet Lambdas send, with sample member data: insurance is the current proof of insurance pass (white, no hero), membership is the 2026 design (dev and UAT).</p>
+        <p class="cards-note">How the cards look in the Google Wallet list. Tap one to open it. Both use the fields our wallet Lambdas send, with sample member data: insurance is the current proof of insurance pass (white, no hero), membership is the 2026 design.</p>
       </div>
       <button id="download" class="dl" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Download pass JSON</b><small id="dlName">class + object</small></span></button>
     </div>
@@ -488,14 +488,14 @@ html[data-theme="light"] .picker button.on,html[data-theme="light"] .vmode butto
 <pre>"valueAddedModuleData": [{
   "header": {"defaultValue": {"language": "en-US", "value": "Roadside Assistance"}},
   "body":   {"defaultValue": {"language": "en-US", "value": "Get help in the app: tow, battery, tire, lockout"}},
-  "image":  {"sourceUri": {"uri": "https://ace.aaa.com/content/dam/digital-wallet/004/membership/android/module-roadside.jpeg"}},
-  "uri": "https://www.ace.aaa.com/membership.html#roadsideAssistance",
+  "image":  {"sourceUri": {"uri": "https://www.example.com/wallet/module-roadside.jpeg"}},
+  "uri": "https://www.example.com/roadside",
   "sortIndex": 1,
   "viewConstraints": {"displayInterval": {"end": {"date": "2027-03-31T23:59:00-07:00"}}}
 }]</pre></details>
           <details><summary>How to add the app link button (JSON)</summary>
 <pre>"appLinkData": {
-  "webAppLinkInfo": {"appTarget": {"targetUri": {"uri": "https://www.ace.aaa.com/membership.html#membershipBenefits", "description": "Open the app"}}},
+  "webAppLinkInfo": {"appTarget": {"targetUri": {"uri": "https://www.example.com/membership/benefits", "description": "Open the app"}}},
   "displayText": {"defaultValue": {"language": "en-US", "value": "Open the app"}}
 }</pre>
           <p class="note">Our Lambda sends the web link only; an <code>androidAppLinkInfo</code> (Play Store app) would open the app instead. Google marks the per-link <code>title</code>, <code>description</code> and <code>appLogoImage</code> as not supported, and iOS app links aren't supported either.</p></details>
@@ -543,7 +543,7 @@ function textColorFor(hex){
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? '#202124' : '#ffffff';
 }
 /* Our sample passes point at the published site; load those images from this site's folder so local copies work too. */
-const SELF = 'https://caaronperez.github.io/aaa-wallet-pass-viewer/';
+const SELF = 'https://www.example.com/wallet/';
 /* GitHub Pages lets browsers cache images for 10 minutes; a per-load version makes edits show up right away. */
 const ASSET_V = '?v=' + Date.now();
 const imgSrc = u => String(u || '').startsWith(SELF) ? String(u).slice(SELF.length) + ASSET_V : (/^https:/i.test(String(u || '')) ? u : '');

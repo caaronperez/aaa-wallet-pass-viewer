@@ -172,68 +172,68 @@
         ]
       }
     },
-    "id": "3388000000000000000.poi"
+    "id": "3388000000000000000.insurance"
   },
   "genericObject": {
-    "id": "3388000000000000000.poi.0000000000.CAA000XXXX",
-    "classId": "3388000000000000000.poi",
+    "id": "3388000000000000000.insurance.[policyNumber]",
+    "classId": "3388000000000000000.insurance",
     "state": "ACTIVE",
     "textModulesData": [
       {
         "header": "Named Insured",
-        "body": "FULANITO PEREZ",
+        "body": "[namedInsured]",
         "id": "named_insured"
       },
       {
         "header": "Policy Number",
-        "body": "CAA000XXXX",
+        "body": "[policyNumber]",
         "id": "policy_number"
       },
       {
         "header": "Effective",
-        "body": "09/14/2026 - 09/14/2027",
+        "body": "MM/DD/YYYY - MM/DD/YYYY",
         "id": "effective"
       },
       {
         "header": "Insurance Company",
-        "body": "Interinsurance Exchange of the Automobile Club NAIC# 15598",
+        "body": "[insuranceCompany] NAIC# 00000",
         "id": "company_name"
       },
       {
         "header": "Vehicles",
-        "body": "2026 TOY RAV4 LE SUV\r\nXXXXXXXXXXXXXXXXX",
+        "body": "[vehicle]\n[vin]",
         "id": "vehicles"
       },
       {
         "header": "Vehicles",
-        "body": "2026 TOY RAV4 LE SUV\r\nXXXXXXXXXXXXXXXXX",
+        "body": "[vehicle]\n[vin]",
         "id": "vehicles0"
       },
       {
         "header": "Insured Drivers",
-        "body": "FULANITO PEREZ",
+        "body": "[insuredDrivers]",
         "id": "insured_drivers"
       },
       {
         "header": "Company name",
-        "body": "Interinsurance Exchange of the Automobile Club NAIC# 15598\r\nP.O. Box 25006, Santa Ana, CA 92799-5006",
+        "body": "[insuranceCompany] NAIC# 00000\r\n[companyAddress]",
         "id": "company_address"
       },
       {
         "header": "Disclaimer",
-        "body": "This policy complies with Sections 16056 or 16500.5 of the California Vehicle Code.  Evidence of financial responsibility shall at all times be carried in the vehicle.  Insurance information has already been submitted directly to the DMV electronically, submit this document to DMV only if specifically requested by DMV. The digital card may not be recognized in all states.",
+        "body": "[stateDisclaimer]",
         "id": "disclaimer"
       }
     ],
     "linksModuleData": {
       "uris": [
         {
-          "uri": "tel:1-800-672-5246",
-          "description": "24/7 AAA Accident Assist Hotline",
+          "uri": "tel:1-800-000-0000",
+          "description": "24/7 Accident Assist Hotline",
           "id": "accident_hotline_phone"
         },
         {
-          "uri": "tel:1-800-924-6141",
+          "uri": "tel:1-800-000-0000",
           "description": "Policy questions or changes",
           "id": "policy_questions_phone"
         }
@@ -249,13 +249,13 @@
     "header": {
       "defaultValue": {
         "language": "en-US",
-        "value": "CAA000XXXX"
+        "value": "[policyNumber]"
       }
     },
     "hexBackgroundColor": "#ffffff",
     "logo": {
       "sourceUri": {
-        "uri": "https://caaronperez.github.io/aaa-wallet-pass-viewer/google/img/logo.png"
+        "uri": "https://www.example.com/wallet/google/img/logo.png"
       }
     }
   }
