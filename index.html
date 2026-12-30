@@ -2165,7 +2165,11 @@ loadDefault('insurance');
       frontRule: 'Yes for paper cards (items 1–10). Digital cards just need everything “displayed”, plus an anti-counterfeiting measure.',
       fields: ['MVC insurance company code and insurer name', 'Insured name and address', 'Complete policy number', 'Effective and expiration dates (month/day/year)', 'Year, make and complete VIN', 'Insurer or issuing office name and address', 'PIP medical notification address'],
       text: ['Heading “State of New Jersey Insurance Identification Card”', '“ADDRESS FOR NOTIFICATION OF COMMENCEMENT OF MEDICAL TREATMENT”', 'Digital cards: an anti-counterfeiting measure'],
-      sources: [['N.J.A.C. 11:3-6 (DOBI)', 'https://www.nj.gov/dobi/division_insurance/pdfs/autoidrule161219.pdf'], ['Rule proposal (front/reverse text)', 'https://nj.gov/dobi/proposed/prn16_096.pdf'], ['MVC electronic cards notice', 'https://nj.gov/mvc/pdf/about/2017_03_Electronic_Ins_Cards.pdf']] },
+      noteTitle: 'Download date and time (checked Dec 30, 2026)',
+      note: ['The rule does not mention a date or time stamp.',
+        'What it requires, N.J.A.C. 11:3-6.3(k)3: digital cards need at least one anti-counterfeiting measure that lets an official verify the insurer issued a valid card.',
+        'Where the time stamp comes up: a commenter proposed it in the 2016 adoption, with a refresh every 30 days. The Department did not set a required format. It said a card refreshed every 30 days may be a viable measure if it permits proper verification.'],
+      sources: [['N.J.A.C. 11:3-6.3(k), page 3 (DOBI)', 'https://www.nj.gov/dobi/division_insurance/pdfs/autoidrule161219.pdf#page=3'], ['2016 adoption: time stamp comment and response, pages 3–4 (DOBI)', 'https://nj.gov/dobi/proposed/aa161219.pdf#page=3'], ['Rule proposal (front/reverse text)', 'https://nj.gov/dobi/proposed/prn16_096.pdf'], ['MVC electronic cards notice', 'https://nj.gov/mvc/pdf/about/2017_03_Electronic_Ins_Cards.pdf']] },
     { code: 'RI', name: 'Rhode Island', clubs: '000', group: 'Partner clubs', front: 'no', naic: 'no', card: 'standard',
       frontRule: 'No front rule.', fields: ['Not specified'], text: [],
       sources: [['R.I.G.L. §31-47-2', 'https://webserver.rilegislature.gov/Statutes/TITLE31/31-47/31-47-2.htm'], ['R.I.G.L. §31-47-12', 'https://webserver.rilegislature.gov/Statutes/TITLE31/31-47/31-47-12.htm']] },
@@ -2219,6 +2223,7 @@ loadDefault('insurance');
       '<p><span class="a11y-v ' + tone + '">' + label + '</span> ' + esc(s.frontRule) + '</p>' +
       '<div class="sr-cols"><div><h4>Must show</h4>' + list(s.fields) + '</div><div><h4>Required title or wording</h4>' + list(s.text) + '</div></div>' +
       '<p><b>NAIC #:</b> ' + NAIC[s.naic] + '</p>' +
+      (s.note ? '<h4>' + esc(s.noteTitle) + '</h4>' + list(s.note) : '') +
       '<div class="fl-note"><b>Our card</b><br>' + esc(CARD[s.card]) + '</div>' +
       '<h4>Official sources</h4><ul class="sr-src">' + s.sources.map(([t, u]) => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a></li>').join('') + '</ul>';
   }
